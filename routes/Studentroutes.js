@@ -1,6 +1,15 @@
 // step 1 : express ko bulao
 const express = require("express");
 
+// sample students data in object
+const studentsData = {
+    students: [
+        { id: 1, name: "Aarav Sharma", age: 20, course: "BCA" },
+        { id: 2, name: "Priya Verma", age: 21, course: "BSc IT" },
+        { id: 3, name: "Rohan Singh", age: 19, course: "BTech" },
+    ],
+};
+
 // express ke router ko use kar
 const router = express.Router();
 
@@ -12,13 +21,15 @@ router.get("/", (req, res) => {
 
 router.get("/view", (req, res) => {
     res.json({
-        message: "See all Students",
+        message: "Fetch Success",
     });
 });
 
-router.get("/add", (req, res) => {
+router.post("/add", (req, res) => {
+    console.log(req.body);
     res.json({
-        message: "Add Student",
+        message: "New Student Added",
+        data: req.body,
     });
 });
 
